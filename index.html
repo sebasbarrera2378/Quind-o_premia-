@@ -1808,8 +1808,9 @@
       document.getElementById('footer-year').textContent = new Date().getFullYear();
       applySettingsToDOM();
       switchTab('rifas');
-      syncTicketsFromSupabase(false);
+      syncTicketsFromSupabase(false); BB
     });
+    </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const supabaseClient = window.supabase.createClient(

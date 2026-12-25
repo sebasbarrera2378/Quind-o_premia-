@@ -27,6 +27,103 @@
       }
     };
   </script>
+  ​// Bloque JS de referencia para tu index.html (ajusta los nombres de variables/IDs si difieren)
+const ADMIN_PASS = "Sebas2378@";
+let adminAutenticado = false;
+​// 1. Comprar números: los bloquea de inmediato como 'bloqueado'
+function comprarNumeros(rifaId, numerosSeleccionados, comprador, monto) {
+const rifa = rifas.find(r => r.id === rifaId);
+if (!rifa) return alert("Rifa no encontrada.");
+​for (const num of numerosSeleccionados) {
+if (rifa.numeros[num] && rifa.numeros[num] !== "libre") {
+return alert("El número " + num + " ya no está disponible.");
+}
+}
+​numerosSeleccionados.forEach(num => {
+rifa.numeros[num] = "bloqueado";
+});
+​const pago = {
+id: Date.now().toString(),
+rifaId,
+numeros: numerosSeleccionados,
+comprador,
+monto,
+estado: "pendiente",
+fecha: new Date().toLocaleString()
+};
+pagos.push(pago);
+guardarEstado();
+renderizar();
+}
+​// 2. Aprobar pago: marca el pago aprobado y lo registra en historial
+function aprobarPago(pagoId) {
+const pago = pagos.find(p => p.id === pagoId);
+if (!pago) return;
+pago.estado = "aprobado";
+​historial.push({
+tipo: "pago_aprobado",
+rifaId: pago.rifaId,
+comprador: pago.comprador,
+numeros: pago.numeros,
+monto: pago.monto,
+fecha: new Date().toLocaleString()
+});
+​guardarEstado();
+renderizar();
+}
+​// 3. Rechazar pago: libera los números de vuelta a 'libre'
+function rechazarPago(pagoId) {
+const pago = pagos.find(p => p.id === pagoId);
+if (!pago) return;
+const rifa = rifas.find(r => r.id === pago.rifaId);
+if (rifa) {
+pago.numeros.forEach(num => {
+rifa.numeros[num] = "libre";
+});
+}
+pago.estado = "rechazado";
+guardarEstado();
+renderizar();
+}
+​// 4. Acceso administrador con clave
+function iniciarSesionAdmin(claveIngresada) {
+if (claveIngresada === ADMIN_PASS) {
+adminAutenticado = true;
+alert("Acceso de administrador concedido.");
+renderizarPanelAdmin();
+} else {
+alert("Clave incorrecta.");
+}
+}
+​// 5. Eliminar rifa (solo admin)
+function eliminarRifa(rifaId) {
+if (!adminAutenticado) return alert("Requiere acceso de administrador.");
+if (!confirm("¿Seguro que deseas eliminar esta rifa?")) return;
+rifas = rifas.filter(r => r.id !== rifaId);
+pagos = pagos.filter(p => p.rifaId !== rifaId);
+guardarEstado();
+renderizar();
+}
+​// 6. Aprobar / validar ganador (solo admin)
+function aprobarGanador(rifaId, numeroGanador) {
+if (!adminAutenticado) return alert("Requiere acceso de administrador.");
+const rifa = rifas.find(r => r.id === rifaId);
+if (!rifa) return;
+rifa.ganador = {
+numero: numeroGanador,
+aprobado: true,
+fecha: new Date().toLocaleString()
+};
+historial.push({
+tipo: "ganador_aprobado",
+rifaId,
+numero: numeroGanador,
+fecha: new Date().toLocaleString()
+});
+guardarEstado();
+renderizar();
+}
+  </script>
   <style>
     :root {
       --qp-bg: #09090b;

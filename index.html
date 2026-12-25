@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="es-CO" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quindío Premia — Rifas Digitales</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            obsidian: '#09090b',
+            abyss: '#120f1d',
+            carddark: '#181427',
+            gold: { 400: '#facc15', 500: '#eab308', 600: '#ca8a04' },
+            royal: { 400: '#a855f7', 500: '#7c3aed', 600: '#6d28d9' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --qp-bg: #09090b;
+      --qp-abyss: #120f1d;
+      --qp-card: #181427;
+      --qp-accent: #7c3aed;
+      --qp-accent-soft: #a855f7;
+      --qp-gold: #facc15;
+    }
+
+    /* Temas de acento */
+    body[data-theme="emerald"] {
+      --qp-accent: #059669;
+      --qp-accent-soft: #34d399;
+      --qp-gold: #facc15;
+    }
+    body[data-theme="azure"] {
+      --qp-accent: #0284c7;
+      --qp-accent-soft: #38bdf8;
+      --qp-gold: #facc15;
+    }
+
+    /* ========== TEMAS DE FECHAS ESPECIALES (data-holiday) ========== */
+    body[data-holiday="navidad"] {
+      --qp-bg: #120709;
+      --qp-abyss: #1d0c11;
+      --qp-card: #261218;
+      --qp-accent: #15803d;
+      --qp-accent-soft: #4ade80;
+      --qp-gold: #facc15;
+    }
+    body[data-holiday="ano-nuevo"] {
+      --qp-bg: #050507;
+      --qp-abyss: #101016;
+      --qp-card: #171720;
+      --qp-accent: #ca8a04;
+      --qp-accent-soft: #fde047;
+      --qp-gold: #fef08a;
+    }
+    body[data-holiday="amor-amistad"] {
+      --qp-bg: #140710;
+      --qp-abyss: #210c1b;
+      --qp-card: #2b1224;
+      --qp-accent: #db2777;
+      --qp-accent-soft: #f472b6;
+      --qp-gold: #fbbf24;
+    }
+    body[data-holiday="halloween"] {
+      --qp-bg: #09060d;
+      --qp-abyss: #160c1f;
+      --qp-card: #1f122c;
+      --qp-accent: #ea580c;
+      --qp-accent-soft: #fb923c;
+      --qp-gold: #facc15;
+    }
+    body[data-holiday="madre-padre"] {
+      --qp-bg: #090d16;
+      --qp-abyss: #111827;
+      --qp-card: #192236;
+      --qp-accent: #2563eb;
+      --qp-accent-soft: #93c5fd;
+      --qp-gold: #f5d08a;
+    }
+    body[data-holiday="black-friday"] {
+      --qp-bg: #050505;
+      --qp-abyss: #111111;
+      --qp-card: #181818;
+      --qp-accent: #dc2626;
+      --qp-accent-soft: #f87171;
+      --qp-gold: #facc15;
+    }
+    body[data-holiday="quindio"] {
+      --qp-bg: #08110c;
+      --qp-abyss: #0f1f16;
+      --qp-card: #162b1f;
+      --qp-accent: #15803d;
+      --qp-accent-soft: #4ade80;
+      --qp-gold: #eab308;
+    }
+
+    html, body {
+      background-color: var(--qp-bg);
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* Fondo nocturno estilizado que evoca la Catedral La Inmaculada Concepción de Armenia */
+    .catedral-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--qp-bg);
+      background-image:
+        radial-gradient(ellipse at 50% 15%, rgba(124, 58, 237, 0.28) 0%, transparent 58%),
+        radial-gradient(ellipse at 12% 8%, rgba(250, 204, 21, 0.14) 0%, transparent 45%),
+        radial-gradient(ellipse at 88% 10%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
+        linear-gradient(180deg, rgba(9, 9, 11, 0.62) 0%, rgba(18, 15, 29, 0.88) 65%, rgba(9, 9, 11, 0.96) 100%);
+    }
+
+    @keyframes qp-fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.72; }
+      88% { opacity: 0.72; }
+      100% { transform: translateY(108vh) rotate(360deg); opacity: 0; }
+    }
+    .holiday-particle {
+      position: fixed;
+      top: -8vh;
+      pointer-events: none;
+      user-select: none;
+      animation-name: qp-fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.2));
+    }
+
+    .bg-obsidian { background-color: var(--qp-bg); }
+    .bg-abyss { background-color: var(--qp-abyss); }
+    .bg-carddark { background-color: var(--qp-card); }
+    .text-gold-400 { color: var(--qp-gold); }
+    .text-royal-400 { color: var(--qp-accent-soft); }
+    .bg-royal-500 { background-color: var(--qp-accent); }
+    .border-gold-400 { border-color: var(--qp-gold); }
+    .border-royal-500 { border-color: var(--qp-accent); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #120f1d; }
+    ::-webkit-scrollbar-thumb { background: #3b2d63; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7c3aed; }
+
+    .ticket-btn { transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+    .ticket-btn:active { transform: scale(0.94); }
+
+    @keyframes pulse-gold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.35); }
+      50% { box-shadow: 0 0 18px 2px rgba(250, 204, 21, 0.25); }
+    }
+    .glow-gold { animation: pulse-gold 2.8s infinite; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.22s ease-out forwards; }
+  </style>
+</head>
+<body data-theme="royal-gold" data-holiday="none" class="min-h-screen flex flex-col antialiased selection:bg-royal-500 selection:text-white">
+
+  <!-- Fondo nocturno arquitectónico de la Catedral La Inmaculada Concepción de Armenia (SVG inline) -->
+  <div class="catedral-backdrop" aria-hidden="true">
+    <svg class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1400px] max-w-none h-[82vh] opacity-35" viewBox="0 0 1440 720" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="cat-glow" x1="720" y1="60" x2="720" y2="700" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#a855f7" stop-opacity="0.55" />
+          <stop offset="55%" stop-color="#4c1d95" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#09090b" stop-opacity="0.95" />
+        </linearGradient>
+        <linearGradient id="stained-glass" x1="720" y1="360" x2="720" y2="620" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#facc15" stop-opacity="0.8" />
+          <stop offset="50%" stop-color="#a855f7" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.45" />
+        </linearGradient>
+      </defs>
+      <!-- Resplandor nocturno detrás de la catedral -->
+      <circle cx="720" cy="300" r="320" fill="#7c3aed" fill-opacity="0.16" />
+      <circle cx="720" cy="460" r="180" fill="#facc15" fill-opacity="0.09" />
+      <!-- Cielo / siluetas de palmas laterales -->
+      <path d="M120 720V460M120 470C70 430 40 440 20 465M120 470C80 410 60 390 40 400M120 470C150 420 185 425 205 450M120 470C140 415 165 390 190 398" stroke="#1f1733" stroke-width="5" stroke-linecap="round"/>
+      <path d="M1320 720V450M1320 460C1270 420 1240 430 1220 455M1320 460C1285 405 1260 385 1240 395M1320 460C1355 415 1390 420 1410 445M1320 460C1345 405 1370 380 1395 390" stroke="#1f1733" stroke-width="5" stroke-linecap="round"/>
+      <!-- Alas triangulares icónicas de la Catedral de Armenia -->
+      <polygon points="340,650 510,270 600,650" fill="#171127" stroke="#a855f7" stroke-opacity="0.35" stroke-width="2" />
+      <polygon points="430,650 610,185 710,650" fill="#1c1430" stroke="#a855f7" stroke-opacity="0.45" stroke-width="2" />
+      <polygon points="1100,650 930,270 840,650" fill="#171127" stroke="#a855f7" stroke-opacity="0.35" stroke-width="2" />
+      <polygon points="1010,650 830,185 730,650" fill="#1c1430" stroke="#a855f7" stroke-opacity="0.45" stroke-width="2" />
+      <!-- Torre y cruz central -->
+      <polygon points="650,650 720,85 790,650" fill="url(#cat-glow)" stroke="#facc15" stroke-opacity="0.38" stroke-width="2" />
+      <line x1="720" y1="52" x2="720" y2="95" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+      <line x1="704" y1="68" x2="736" y2="68" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+      <!-- Arco principal y vitral luminoso -->
+      <polygon points="560,650 720,255 880,650" fill="#120d1f" stroke="#facc15" stroke-opacity="0.5" stroke-width="2.5" />
+      <polygon points="660,625 720,380 780,625" fill="url(#stained-glass)" />
+      <!-- Líneas geométricas del vitral -->
+      <line x1="720" y1="380" x2="720" y2="625" stroke="#09090b" stroke-width="3" />
+      <line x1="685" y1="490" x2="755" y2="490" stroke="#09090b" stroke-width="2.5" />
+      <line x1="670" y1="555" x2="770" y2="555" stroke="#09090b" stroke-width="2.5" />
+      <!-- Escalinata y luces cálidas de la Plaza de Bolívar -->
+      <rect x="0" y="648" width="1440" height="72" fill="#09090b" fill-opacity="0.88" />
+      <rect x="490" y="640" width="460" height="10" fill="#221936" />
+      <rect x="450" y="650" width="540" height="12" fill="#191229" />
+      <circle cx="300" cy="595" r="22" fill="#facc15" fill-opacity="0.16" />
+      <circle cx="300" cy="595" r="5" fill="#fef08a" />
+      <circle cx="1140" cy="595" r="22" fill="#facc15" fill-opacity="0.16" />
+      <circle cx="1140" cy="595" r="5" fill="#fef08a" />
+    </svg>
+  </div>
+
+  <!-- Capa de partículas / emojis festivos -->
+  <div id="holiday-fx-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-20" aria-hidden="true"></div>
+
+  <!-- Cinta promocional superior -->
+  <div id="promo-banner" class="hidden relative z-50 bg-gradient-to-r from-royal-500 via-gold-500 to-royal-500 text-obsidian px-4 py-2 text-center text-xs sm:text-sm font-black tracking-wide shadow-lg">
+    <span id="promo-banner-text"></span>
+  </div>
+
+  <!-- Contenedor de notificaciones Toast -->
+  <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Encabezado y navegación -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#09090b]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <button onclick="switchTab('rifas')" class="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none">
+          <!-- Nuevo Logo SVG: Corona dorada fusionada con la silueta triangular de la Catedral de Armenia -->
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-royal-500/90 via-[#1b1233] to-obsidian border border-gold-400/50 flex items-center justify-center shadow-lg shadow-royal-500/25 group-hover:scale-105 transition p-1.5">
+            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Quindío Premia">
+              <defs>
+                <linearGradient id="qp-logo-gold" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="50%" stop-color="#facc15" />
+                  <stop offset="100%" stop-color="#ca8a04" />
+                </linearGradient>
+              </defs>
+              <!-- Puntas de la corona -->
+              <path d="M8 22L18 33L32 10L46 33L56 22L50 48H14L8 22Z" fill="url(#qp-logo-gold)" fill-opacity="0.2" stroke="url(#qp-logo-gold)" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Silueta triangular icónica de la Catedral de Armenia en el centro -->
+              <path d="M22 48L32 22L42 48" fill="#181427" stroke="url(#qp-logo-gold)" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M29 48L32 36L35 48" fill="#a855f7" />
+              <!-- Joya superior -->
+              <circle cx="32" cy="8" r="3" fill="#fef08a" />
+              <circle cx="8" cy="20" r="2.2" fill="#facc15" />
+              <circle cx="56" cy="20" r="2.2" fill="#facc15" />
+              <!-- Base -->
+              <rect x="14" y="51" width="36" height="4" rx="2" fill="url(#qp-logo-gold)" />
+            </svg>
+          </div>
+          <div>
+            <span data-brand-name class="text-lg sm:text-xl font-black tracking-tight bg-gradient-to-r from-white via-gold-400 to-royal-400 bg-clip-text text-transparent">
+              Quindío Premia
+            </span>
+            <p data-hero-subtitle class="text-[11px] sm:text-xs text-zinc-400 -mt-0.5">Rifas digitales • Armenia, Quindío</p>
+          </div>
+        </button>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden lg:flex items-center gap-1 bg-abyss/90 border border-white/10 p-1 rounded-2xl">
+          <button data-tab="rifas" onclick="switchTab('rifas')" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition">🎟️ Rifas Activas</button>
+          <button data-tab="ganadores" onclick="switchTab('ganadores')" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition">🏆 Ganadores</button>
+          <button data-tab="ayuda" onclick="switchTab('ayuda')" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition">💬 IA de Ayuda</button>
+          <button data-tab="ia-ajustes" onclick="switchTab('ia-ajustes')" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition">🛠️ IA de Ajustes</button>
+          <button data-tab="admin" onclick="switchTab('admin')" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition">🔒 Panel Admin</button>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button onclick="syncTicketsFromSupabase(true)" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-zinc-200 transition" title="Sincronizar con Supabase">
+            ↻ Sync
+          </button>
+          <button onclick="openNewRaffleShortcut()" class="px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-obsidian text-xs sm:text-sm font-extrabold shadow-lg shadow-gold-500/20 transition">
+            ＋ <span class="hidden sm:inline">Nueva Rifa</span><span class="sm:hidden">Crear</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navegación Móvil -->
+      <div class="flex lg:hidden items-center gap-1.5 pb-3 overflow-x-auto">
+        <button data-tab="rifas" onclick="switchTab('rifas')" class="nav-tab flex-shrink-0 px-3 py-2 rounded-xl text-xs font-semibold transition">🎟️ Rifas</button>
+        <button data-tab="ganadores" onclick="switchTab('ganadores')" class="nav-tab flex-shrink-0 px-3 py-2 rounded-xl text-xs font-semibold transition">🏆 Ganadores</button>
+        <button data-tab="ayuda" onclick="switchTab('ayuda')" class="nav-tab flex-shrink-0 px-3 py-2 rounded-xl text-xs font-semibold transition">💬 Ayuda IA</button>
+        <button data-tab="ia-ajustes" onclick="switchTab('ia-ajustes')" class="nav-tab flex-shrink-0 px-3 py-2 rounded-xl text-xs font-semibold transition">🛠️ IA Ajustes</button>
+        <button data-tab="admin" onclick="switchTab('admin')" class="nav-tab flex-shrink-0 px-3 py-2 rounded-xl text-xs font-semibold transition">🔒 Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- ==================== RIFAS ACTIVAS ==================== -->
+    <section id="view-rifas" class="tab-view space-y-6 animate-fade">
+      <div class="rounded-3xl border border-royal-500/35 bg-gradient-to-br from-abyss/90 via-carddark/85 to-obsidian/90 backdrop-blur-md p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 shadow-2xl">
+        <div class="space-y-2 max-w-2xl">
+          <span id="hero-badge-text" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-400 text-xs font-bold">
+            ⚡ Compra rápida sin registro • Bloqueo persistente por sorteo
+          </span>
+          <h1 id="hero-main-title" class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+            Participa en segundos con tu número de la suerte
+          </h1>
+          <p class="text-sm sm:text-base text-zinc-300">
+            Elige tus boletas (<strong class="text-gold-400">00–99</strong>, <strong class="text-gold-400">000–999</strong> o <strong class="text-gold-400">0000–9999</strong>) y paga por <strong class="text-royal-400">Nu Bre-B</strong> (<span data-nu-key>@JMB363</span>) o <strong class="text-pink-400">Nequi</strong> (<span data-nequi-number>3135474264</span>). Al confirmar te redirigimos a <strong class="text-emerald-400">WhatsApp</strong> para enviar tu captura.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <div class="px-4 py-3 rounded-2xl bg-black/45 border border-white/10 text-center min-w-[115px]">
+            <p class="text-[10px] uppercase tracking-wider text-zinc-400">Nu Bre-B</p>
+            <p data-nu-key class="text-xs sm:text-sm font-extrabold text-royal-400">@JMB363</p>
+          </div>
+          <div class="px-4 py-3 rounded-2xl bg-black/45 border border-white/10 text-center min-w-[115px]">
+            <p class="text-[10px] uppercase tracking-wider text-zinc-400">Nequi</p>
+            <p data-nequi-number class="text-xs sm:text-sm font-extrabold text-white">3135474264</p>
+          </div>
+          <div class="px-4 py-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center min-w-[115px]">
+            <p class="text-[10px] uppercase tracking-wider text-emerald-300">WhatsApp</p>
+            <p data-whatsapp-number class="text-xs sm:text-sm font-extrabold text-emerald-400">573135474264</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+            Selecciona una rifa activa
+          </h2>
+          <span id="active-raffles-count" class="text-xs font-semibold text-zinc-400"></span>
+        </div>
+        <div id="raffles-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div id="selected-raffle-panel" class="hidden space-y-5">
+        <div class="rounded-3xl border border-white/10 bg-abyss/90 backdrop-blur-md p-5 sm:p-6 space-y-5 shadow-2xl">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 border-b border-white/10 pb-5 items-center">
+            <div class="lg:col-span-2 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">ACTIVA</span>
+                <span id="sr-lottery" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-royal-500/15 text-royal-400 border border-royal-500/30"></span>
+                <span id="sr-range-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold-500/15 text-gold-400 border border-gold-400/30"></span>
+                <span id="sr-date" class="text-xs text-zinc-400"></span>
+              </div>
+              <h3 id="sr-title" class="text-xl sm:text-2xl font-black text-white"></h3>
+              <p id="sr-desc" class="text-sm text-zinc-300"></p>
+              <p id="sr-price" class="text-2xl sm:text-3xl font-black text-gold-400 pt-1"></p>
+            </div>
+            <div id="sr-media-box" class="rounded-2xl overflow-hidden border border-white/10 bg-black/50 min-h-[160px] flex items-center justify-center"></div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+              <div class="rounded-2xl bg-carddark border border-white/5 p-3 sm:p-4 text-center">
+                <p class="text-[11px] text-zinc-400">Disponibles</p>
+                <p id="sr-stat-available" class="text-lg sm:text-2xl font-black text-emerald-400">0</p>
+              </div>
+              <div class="rounded-2xl bg-carddark border border-white/5 p-3 sm:p-4 text-center">
+                <p class="text-[11px] text-zinc-400">Por verificar</p>
+                <p id="sr-stat-pending" class="text-lg sm:text-2xl font-black text-gold-400">0</p>
+              </div>
+              <div class="rounded-2xl bg-carddark border border-white/5 p-3 sm:p-4 text-center">
+                <p class="text-[11px] text-zinc-400">Vendidos</p>
+                <p id="sr-stat-sold" class="text-lg sm:text-2xl font-black text-royal-400">0</p>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-zinc-400">Progreso del sorteo</span>
+                <span id="sr-progress-text" class="text-gold-400 font-bold">0%</span>
+              </div>
+              <div class="w-full h-3 bg-black/60 rounded-full overflow-hidden border border-white/10">
+                <div id="sr-progress-bar" class="h-full bg-gradient-to-r from-royal-500 via-royal-400 to-gold-400 transition-all duration-500" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paginación por bloques de 100 números -->
+          <div id="block-pagination" class="flex flex-wrap items-center justify-between gap-2 bg-carddark/70 border border-white/10 rounded-2xl px-3.5 py-2.5">
+            <span id="block-range-label" class="text-xs font-bold text-gold-400">Bloque 00–99</span>
+            <div id="block-buttons" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto"></div>
+          </div>
+
+          <!-- Buscador y selector al azar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-1 gap-2">
+              <input id="ticket-search" type="text" oninput="renderTicketGrid()" placeholder="Buscar número (ej. 07, 025, 1042)..."
+                class="w-full max-w-xs rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-royal-400" />
+              <button onclick="pickRandomTicket()" class="px-3.5 py-2.5 rounded-xl bg-royal-500/20 hover:bg-royal-500/35 border border-royal-400/40 text-royal-400 text-xs sm:text-sm font-bold transition whitespace-nowrap">
+                🎲 Al azar
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs text-zinc-400">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-carddark border border-white/20"></span>Libre</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-gold-500"></span>Elegido</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500/30 border border-amber-400/50"></span>Pendiente</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-royal-500/30 border border-royal-400/50"></span>Bloqueado/Vendido</span>
+            </div>
+          </div>
+
+          <div id="privacy-info-bar" class="hidden rounded-2xl bg-royal-500/10 border border-royal-400/30 px-4 py-2.5 text-xs sm:text-sm text-zinc-200 flex items-center justify-between gap-2">
+            <span id="privacy-info-text"></span>
+            <button onclick="document.getElementById('privacy-info-bar').classList.add('hidden')" class="text-zinc-400 hover:text-white font-bold">✕</button>
+          </div>
+
+          <div id="ticket-grid" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2 sm:gap-2.5 max-h-[440px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GANADORES ==================== -->
+    <section id="view-ganadores" class="tab-view hidden space-y-6 animate-fade">
+      <div class="rounded-3xl border border-gold-400/25 bg-gradient-to-br from-abyss/90 via-carddark/90 to-obsidian/90 backdrop-blur-md p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-400 text-xs font-bold">🏆 Transparencia</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1.5">Historial Permanente de Ganadores</h2>
+          <p class="text-sm text-zinc-300 mt-1">Correos y teléfonos ocultos por privacidad.</p>
+        </div>
+        <div class="text-left sm:text-right">
+          <p class="text-xs text-zinc-400">Sorteos finalizados</p>
+          <p id="winners-count" class="text-3xl font-black text-gold-400">0</p>
+        </div>
+      </div>
+      <div id="winners-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== IA DE AYUDA (PÚBLICA) ==================== -->
+    <section id="view-ayuda" class="tab-view hidden space-y-5 animate-fade">
+      <div class="rounded-3xl border border-white/10 bg-abyss/90 backdrop-blur-md flex flex-col h-[540px] overflow-hidden">
+        <div class="px-5 py-4 border-b border-white/10 bg-carddark/60 flex items-center justify-between">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">💬 IA de Ayuda (Pública)</h2>
+            <p class="text-xs text-zinc-400">Resuelve dudas de compra, pagos y envío de captura por WhatsApp. Sin permisos de edición.</p>
+          </div>
+          <button onclick="clearHelpChat()" class="text-xs text-zinc-400 hover:text-white">Limpiar</button>
+        </div>
+        <div id="help-messages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3"></div>
+        <form onsubmit="handleHelpSubmit(event)" class="p-3 sm:p-4 border-t border-white/10 bg-black/40 flex gap-2">
+          <input id="help-input" type="text" placeholder="Pregunta cómo comprar, pagar por Nu/Nequi o enviar tu captura por WhatsApp..."
+            class="flex-1 rounded-xl bg-carddark border border-white/15 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-royal-400" />
+          <button type="submit" class="px-5 py-3 rounded-xl bg-royal-500 hover:bg-royal-400 text-white text-sm font-bold transition">Enviar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== IA DE AJUSTES (PROTEGIDA) ==================== -->
+    <section id="view-ia-ajustes" class="tab-view hidden space-y-5 animate-fade">
+      <div id="ai-adjust-lock" class="max-w-md mx-auto my-8 rounded-3xl border border-gold-400/35 bg-abyss/95 backdrop-blur-md p-6 sm:p-8 text-center space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-royal-500/20 border border-gold-400/40 flex items-center justify-center text-2xl glow-gold">🛠️</div>
+        <h2 class="text-xl font-black text-white">IA de Ajustes (Protegida)</h2>
+        <p class="text-xs text-zinc-400">Ingresa la contraseña del Administrador Principal para aplicar cambios a la página.</p>
+        <form onsubmit="unlockSharedAdmin(event, 'ai-adjust-pass')" class="flex gap-2">
+          <input id="ai-adjust-pass" type="password" required placeholder="Contraseña de administrador"
+            class="flex-1 rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 text-obsidian font-extrabold text-sm">Entrar</button>
+        </form>
+      </div>
+
+      <div id="ai-adjust-panel" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="rounded-3xl border border-white/10 bg-abyss/90 backdrop-blur-md p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-white">Comandos & Acciones</h3>
+            <button onclick="logoutSharedAdmin()" class="text-xs text-rose-300 hover:underline">Bloquear</button>
+          </div>
+
+          <!-- Modos de Fechas Especiales -->
+          <div class="space-y-2 pt-1 border-t border-white/10">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Modos de Fechas Especiales</p>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="runAiAdjustQuick('modo navidad')" class="text-left px-2.5 py-2 rounded-xl bg-carddark hover:bg-red-500/20 border border-white/10 text-[11px] font-semibold text-zinc-100">🎄 Navidad</button>
+              <button onclick="runAiAdjustQuick('modo año nuevo')" class="text-left px-2.5 py-2 rounded-xl bg-carddark hover:bg-yellow-500/20 border border-white/10 text-[11px] font-semibold text-zinc-100">🎆 Año Nuevo</button>
+              <button onclick="runAiAdjustQuick('modo amor y amistad')" class="text-left px-2.5 py-2 rounded-xl bg-carddark hover:bg-pink-500/20 border border-white/10 text-[11px] font-semibold text-zinc-100">❤️ Amor y Amistad</button>
+              <button onclick="runAiAdjustQuick('modo halloween')" class="text-left px-2.5 py-2 rounded-xl bg-carddark hover:bg-orange-500/20 border border-white/10 text-[11px] font-semibold text-zinc-100">🎃 Halloween</button>
+              <button onclick="runAiAdjustQuick('modo madre')" class="text-left px-2.5 py-2 rounded-xl bg-carddark hover:bg-blue-500/20 border border-white/10 text-[11px] font-semibold text-zinc-100">💐 Madre / Padre</button>
+              <button onclick="runAiAdjustQuick('modo black friday')" class="text-left px-2.5 py-2 rounded-xl bg-carddark hover:bg-zinc-500/25 border border-white/10 text-[11px] font-semibold text-zinc-100">🖤 Black Friday</button>
+              <button onclick="runAiAdjustQuick('modo quindío')" class="text-left px-2.5 py-2 rounded-xl bg-carddark hover:bg-emerald-500/20 border border-white/10 text-[11px] font-semibold text-zinc-100">☕ Quindío / Café</button>
+              <button onclick="runAiAdjustQuick('modo normal')" class="text-left px-2.5 py-2 rounded-xl bg-carddark hover:bg-royal-500/20 border border-white/10 text-[11px] font-semibold text-gold-400">👑 Normal</button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 pt-1">
+              <button onclick="toggleHolidayEffects()" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-zinc-200">✨ Efectos ON/OFF</button>
+              <button onclick="runAiAdjustQuick('quita el anuncio')" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-zinc-200">🚫 Quitar cinta promo</button>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-white/10">
+            <button onclick="runAiAdjustQuick('cambia la llave nu a @JMB363')" class="w-full text-left px-3 py-2 rounded-xl bg-carddark hover:bg-royal-500/20 border border-white/10 text-xs text-zinc-200">🔑 Actualizar llave Nu Bre-B (@JMB363)</button>
+            <button onclick="runAiAdjustQuick('nequi a 3135474264')" class="w-full text-left px-3 py-2 rounded-xl bg-carddark hover:bg-royal-500/20 border border-white/10 text-xs text-zinc-200">📱 Actualizar número Nequi</button>
+            <button onclick="runAiAdjustQuick('whatsapp a 573135474264')" class="w-full text-left px-3 py-2 rounded-xl bg-carddark hover:bg-emerald-500/20 border border-white/10 text-xs text-emerald-300 font-semibold">📲 Actualizar WhatsApp de capturas</button>
+            <button onclick="runAiAdjustQuick('precio a 15000')" class="w-full text-left px-3 py-2 rounded-xl bg-carddark hover:bg-royal-500/20 border border-white/10 text-xs text-zinc-200">💲 Cambiar precio a $15.000</button>
+            <button onclick="openNewRaffleModal()" class="w-full text-left px-3 py-2 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border border-gold-400/35 text-xs text-gold-400 font-bold">🎬 Publicar Rifa (Foto/Video + 2/3/4 cifras)</button>
+          </div>
+          <div class="pt-2 border-t border-white/10 space-y-2">
+            <label class="block text-[11px] font-bold text-zinc-400">Exportar Word (.doc) de una rifa</label>
+            <select id="ai-word-raffle-select" class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white"></select>
+            <button onclick="downloadRaffleWordDoc(document.getElementById('ai-word-raffle-select').value)" class="w-full py-2 rounded-xl bg-royal-500 hover:bg-royal-400 text-white text-xs font-bold">📄 Descargar Word de la rifa</button>
+          </div>
+          <button onclick="undoLastAiAdjustment()" class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-zinc-300">↩ Deshacer último ajuste</button>
+        </div>
+
+        <div class="lg:col-span-2 rounded-3xl border border-white/10 bg-abyss/90 backdrop-blur-md flex flex-col h-[540px] overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-white/10 bg-carddark/60 flex items-center justify-between">
+            <span class="text-sm font-extrabold text-white">Consola de Ajustes IA</span>
+            <span class="text-[11px] text-emerald-400 font-semibold">Sesión desbloqueada</span>
+          </div>
+          <div id="adjust-messages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3"></div>
+          <form onsubmit="handleAdjustSubmit(event)" class="p-3 sm:p-4 border-t border-white/10 bg-black/40 flex gap-2">
+            <input id="adjust-input" type="text" placeholder="Ej. 'modo navidad', 'cinta: Gran rifa 2x1 hoy', 'whatsapp a 3001234567'..."
+              class="flex-1 rounded-xl bg-carddark border border-white/15 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400" />
+            <button type="submit" class="px-5 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian text-sm font-black transition">Aplicar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL ADMIN (PROTEGIDO) ==================== -->
+    <section id="view-admin" class="tab-view hidden space-y-6 animate-fade">
+      <div id="admin-lock-screen" class="max-w-md mx-auto my-8 rounded-3xl border border-royal-500/35 bg-abyss/95 backdrop-blur-md p-6 sm:p-8 text-center space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-royal-500/20 border border-gold-400/40 flex items-center justify-center text-2xl glow-gold">🔒</div>
+        <h2 class="text-xl font-black text-white">Panel Admin / Aprobación de pagos</h2>
+        <p class="text-xs text-zinc-400">Ingresa con la contraseña del <strong class="text-gold-400">Administrador Principal</strong> o con la clave de <strong class="text-emerald-400">Aprobación de pagos</strong>.</p>
+        <form onsubmit="unlockSharedAdmin(event, 'admin-pass-input')" class="flex gap-2">
+          <input id="admin-pass-input" type="password" required placeholder="Contraseña"
+            class="flex-1 rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 text-obsidian font-extrabold text-sm">Entrar</button>
+        </form>
+      </div>
+
+      <div id="admin-dashboard" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="admin-dashboard-title" class="text-2xl font-black text-white">Panel de Administrador</h2>
+              <span id="admin-role-badge" class="hidden px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Modo: Aprobación de pagos (solo cola de verificación)</span>
+            </div>
+            <p id="admin-dashboard-subtitle" class="text-xs text-zinc-400">Aprueba pagos Nu/Nequi, configura WhatsApp, exporta Word por rifa y conecta Supabase.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="admin-new-raffle-btn" onclick="openNewRaffleModal()" class="px-4 py-2.5 rounded-xl bg-gold-500 text-obsidian font-extrabold text-sm">＋ Nueva Rifa</button>
+            <button onclick="logoutSharedAdmin()" class="px-3.5 py-2.5 rounded-xl bg-carddark border border-white/10 text-xs font-bold text-zinc-300">🔒 Bloquear</button>
+          </div>
+        </div>
+
+        <div id="admin-stats-section" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-2xl border border-emerald-500/25 bg-abyss/90 p-5">
+            <p class="text-xs text-zinc-400">Recaudo confirmado</p>
+            <p id="adm-rev-confirmed" class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1">$0 COP</p>
+          </div>
+          <div class="rounded-2xl border border-gold-500/25 bg-abyss/90 p-5">
+            <p class="text-xs text-zinc-400">Pendiente por aprobar</p>
+            <p id="adm-rev-pending" class="text-2xl sm:text-3xl font-black text-gold-400 mt-1">$0 COP</p>
+          </div>
+          <div class="rounded-2xl border border-royal-500/25 bg-abyss/90 p-5">
+            <p class="text-xs text-zinc-400">Boletas vendidas</p>
+            <p id="adm-tickets-sold" class="text-2xl sm:text-3xl font-black text-royal-400 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Configuración Supabase y WhatsApp -->
+        <div id="admin-supabase-section" class="rounded-3xl border border-white/10 bg-abyss/90 p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-white">☁️ Conexión Supabase (Persistencia Anti-Borrado)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <input id="sb-url-input" type="text" placeholder="https://TU_REF.supabase.co" class="rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white" />
+            <input id="sb-key-input" type="password" placeholder="SUPABASE_ANON_KEY" class="rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white" />
+            <input id="sb-receipt-fn-input" type="text" placeholder="URL send-receipt (opcional)" class="rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white" />
+            <button onclick="saveSupabaseConfig()" class="rounded-xl bg-royal-500 hover:bg-royal-400 text-white text-xs font-bold py-2">Guardar conexión</button>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center gap-3">
+            <label class="text-xs font-bold text-emerald-400 whitespace-nowrap">📲 WhatsApp para capturas:</label>
+            <input id="admin-whatsapp-input" type="text" placeholder="573135474264" class="flex-1 max-w-xs rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white" />
+            <button onclick="saveWhatsappConfig()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian text-xs font-black transition">Guardar WhatsApp</button>
+            <span class="text-[11px] text-zinc-400">Actual: <strong data-whatsapp-number class="text-white">573135474264</strong></span>
+          </div>
+        </div>
+
+        <!-- Cola de Pagos Manuales -->
+        <div class="rounded-3xl border border-white/10 bg-abyss/90 p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-white">🧾 Cola de Pagos Manuales (Nu / Nequi)</h3>
+          <div id="admin-payments-queue" class="space-y-3"></div>
+        </div>
+
+        <!-- Rifas Creadas -->
+        <div id="admin-raffles-section" class="rounded-3xl border border-white/10 bg-abyss/90 p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-white">🎟️ Rifas Creadas</h3>
+          <div id="admin-raffles-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barra flotante del carrito -->
+  <div id="floating-cart-bar" class="hidden fixed bottom-4 left-4 right-4 z-30 max-w-2xl mx-auto">
+    <div class="rounded-2xl border border-gold-400/40 bg-[#120f1d]/95 backdrop-blur-xl px-4 py-3 shadow-2xl flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-xs text-zinc-400 truncate">
+          <span id="cart-count" class="text-gold-400 font-black">0</span> elegido(s):
+          <span id="cart-numbers-preview" class="text-white font-semibold"></span>
+        </p>
+        <p id="cart-total-preview" class="text-base font-black text-white"></p>
+      </div>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <button onclick="clearCartSelection()" class="px-3 py-2.5 rounded-xl bg-white/5 text-xs font-semibold text-zinc-300">Limpiar</button>
+        <button onclick="openCheckoutModal()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-obsidian text-xs sm:text-sm font-black">Comprar →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="relative z-10 border-t border-white/10 bg-[#09090b]/85 backdrop-blur-md mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center space-y-1">
+      <p class="text-xs font-semibold text-zinc-300">© <span id="footer-year"></span> <span class="text-gold-400" data-brand-name>Quindío Premia</span> — Armenia, Quindío.</p>
+      <p class="text-[11px] text-zinc-500 max-w-3xl mx-auto">Aviso legal: antes de habilitar cobros reales al público, gestiona los permisos y autorizaciones correspondientes para rifas o juegos promocionales ante la autoridad local o Coljuegos.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Checkout -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-lg rounded-3xl border border-royal-500/35 bg-abyss p-5 sm:p-6 space-y-4 my-auto shadow-2xl animate-fade">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Compra rápida sin registro</span>
+          <h3 class="text-xl font-black text-white">Finalizar participación</h3>
+        </div>
+        <button onclick="closeModal('checkout-modal')" class="w-8 h-8 rounded-xl bg-white/5 text-zinc-300">✕</button>
+      </div>
+      <div class="rounded-2xl bg-carddark border border-white/10 p-3.5 flex items-center justify-between">
+        <div>
+          <p id="co-raffle-name" class="text-xs font-bold text-royal-400"></p>
+          <p id="co-numbers" class="text-sm font-semibold text-white"></p>
+        </div>
+        <p id="co-total" class="text-lg font-black text-gold-400"></p>
+      </div>
+      <form onsubmit="submitPurchase(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Correo electrónico *</label>
+            <input id="co-email" type="email" required placeholder="tucorreo@ejemplo.com" class="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Alias público (opcional)</label>
+            <input id="co-alias" type="text" maxlength="20" placeholder="Ej. Carlos o QP25" class="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" data-pm="nu" onclick="selectPaymentMethod('nu')" class="pm-btn p-3 rounded-xl border text-center text-xs font-extrabold">💜 Nu Bre-B (@JMB363)</button>
+          <button type="button" data-pm="nequi" onclick="selectPaymentMethod('nequi')" class="pm-btn p-3 rounded-xl border text-center text-xs font-extrabold">💗 Nequi (3135474264)</button>
+        </div>
+        <div id="pm-details-nu" class="rounded-2xl bg-royal-500/10 border border-royal-400/35 p-3.5 space-y-2">
+          <p class="text-xs font-bold text-white">Llave Bre-B Nu: <span data-nu-key class="text-gold-400">@JMB363</span></p>
+          <p class="text-[11px] text-zinc-300">Transfiere el valor exacto y escribe tu referencia para verificación manual.</p>
+          <input id="co-ref-nu" type="text" placeholder="N° de referencia Nu" class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white" />
+        </div>
+        <div id="pm-details-nequi" class="hidden rounded-2xl bg-pink-500/10 border border-pink-400/35 p-3.5 space-y-2">
+          <p class="text-xs font-bold text-white">Nequi: <span data-nequi-number class="text-pink-300">3135474264</span></p>
+          <p class="text-[11px] text-zinc-300">Envía el valor exacto y pega el comprobante o referencia para verificación manual.</p>
+          <input id="co-ref-nequi" type="text" placeholder="N° de referencia Nequi" class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white" />
+        </div>
+        <label class="flex items-center gap-2.5 text-xs text-zinc-300 bg-emerald-500/10 border border-emerald-500/25 rounded-xl px-3.5 py-2.5 cursor-pointer select-none">
+          <input id="co-auto-whatsapp" type="checkbox" checked class="w-4 h-4 accent-emerald-500 rounded" />
+          <span>Abrir <strong>WhatsApp</strong> automáticamente al confirmar para enviar la captura del pago.</span>
+        </label>
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-obsidian font-black text-sm shadow-lg shadow-emerald-500/20 transition">Confirmar y enviar captura por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Comprobante Digital -->
+  <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl border border-gold-400/40 bg-abyss overflow-hidden shadow-2xl animate-fade">
+      <div class="bg-gradient-to-r from-royal-600 via-royal-500 to-gold-500 px-6 py-4 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-white/80">Comprobante digital</p>
+          <h3 class="text-lg font-black text-white">Quindío Premia</h3>
+        </div>
+        <span id="rc-status-badge" class="px-3 py-1 rounded-full bg-black/30 text-xs font-extrabold text-gold-400"></span>
+      </div>
+      <div class="p-6 space-y-3 text-sm">
+        <div class="text-center pb-2 border-b border-dashed border-white/15">
+          <p class="text-xs text-zinc-400">Código único</p>
+          <p id="rc-code" class="text-2xl font-black text-gold-400"></p>
+        </div>
+        <div class="flex justify-between"><span class="text-zinc-400">Rifa:</span><span id="rc-raffle" class="font-bold text-white"></span></div>
+        <div class="flex justify-between"><span class="text-zinc-400">Números:</span><span id="rc-numbers" class="font-extrabold text-royal-400"></span></div>
+        <div class="flex justify-between"><span class="text-zinc-400">Alias:</span><span id="rc-alias" class="text-zinc-200 font-semibold"></span></div>
+        <div class="flex justify-between"><span class="text-zinc-400">Método / Ref:</span><span id="rc-method-ref" class="text-zinc-300 text-xs font-semibold"></span></div>
+        <div class="flex justify-between"><span class="text-zinc-400">Correo:</span><span id="rc-email" class="text-zinc-300"></span></div>
+        <div class="flex justify-between"><span class="text-zinc-400">Total:</span><span id="rc-total" class="font-black text-gold-400"></span></div>
+        <p id="rc-note" class="text-[11px] text-zinc-400 bg-carddark rounded-xl p-3 text-center"></p>
+        <a id="rc-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-400 hover:from-emerald-400 hover:to-green-300 text-obsidian font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 transition">
+          📲 Enviar captura por WhatsApp
+        </a>
+        <button onclick="closeModal('receipt-modal')" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-200 font-bold text-xs transition">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Crear / Editar Rifa -->
+  <div id="raffle-form-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-lg rounded-3xl border border-gold-400/35 bg-abyss p-5 sm:p-6 space-y-4 my-auto shadow-2xl animate-fade">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Publicar / Editar sorteo</span>
+          <h3 id="rf-modal-title" class="text-xl font-black text-white">Nueva Rifa</h3>
+        </div>
+        <button onclick="closeModal('raffle-form-modal')" class="w-8 h-8 rounded-xl bg-white/5 text-zinc-300">✕</button>
+      </div>
+      <form onsubmit="saveRaffleForm(event)" class="space-y-3">
+        <input type="hidden" id="rf-edit-id" />
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Nombre *</label>
+          <input id="rf-name" type="text" required class="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Descripción del premio *</label>
+          <textarea id="rf-desc" rows="2" required class="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-white"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Cifras del sorteo *</label>
+            <select id="rf-digits" class="w-full rounded-xl bg-black/50 border border-white/15 px-3 py-2.5 text-sm text-white">
+              <option value="2">2 cifras (00 – 99)</option>
+              <option value="3">3 cifras (000 – 999)</option>
+              <option value="4">4 cifras (0000 – 9999)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Precio COP *</label>
+            <input id="rf-price" type="number" min="1000" step="500" value="10000" required class="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Lotería *</label>
+            <input id="rf-lottery" type="text" required value="Lotería del Quindío" class="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Fecha *</label>
+            <input id="rf-date" type="date" required class="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-sm text-white" />
+          </div>
+        </div>
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold text-zinc-300">Foto o video del premio (URL, YouTube o archivo)</label>
+          <input id="rf-media-url" type="url" placeholder="https://... (imagen, mp4 o YouTube)" class="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2 text-xs text-white" />
+          <input id="rf-media-file" type="file" accept="image/*,video/*" onchange="handleMediaFileUpload(this)" class="w-full text-xs text-zinc-400" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-400 text-obsidian font-black text-sm">Guardar y publicar rifa</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASSWORD_HASH_CHECK = 'Sebas2378@';
+    const PAYMENTS_ADMIN_PASS = '31554812';
+    const STORAGE_KEY = 'quindio_premia_state_v4';
+    const SETTINGS_KEY = 'quindio_premia_settings_v4';
+
+    function getDefaultSettings() {
+      return {
+        brandName: 'Quindío Premia',
+        heroSubtitle: 'Rifas digitales • Armenia, Quindío',
+        badgeText: '⚡ Compra rápida sin registro • Bloqueo persistente por sorteo',
+        heroTitle: 'Participa en segundos con tu número de la suerte',
+        nuKey: '@JMB363',
+        nequiNumber: '3135474264',
+        whatsappNumber: '573135474264',
+        accentTheme: 'royal-gold',
+        holidayMode: 'none',
+        promoBannerText: '',
+        promoBannerEnabled: false,
+        effectsEnabled: true,
+        supabaseUrl: '',
+        supabaseAnonKey: '',
+        receiptFunctionUrl: '',
+        history: []
+      };
+    }
+
+    const HOLIDAY_PRESETS = {
+      navidad: {
+        label: '🎄 Navidad',
+        badgeText: '🎄 Especial de Navidad • ¡Gana el premio mayor!',
+        heroTitle: '¡Celebra la Navidad con tu número de la suerte!',
+        promoBannerText: '🎄 Gran Rifa de Navidad activa — ¡Aparta tus boletas hoy!',
+        emojis: ['❄️', '🎄', '⭐', '🎁']
+      },
+      'ano-nuevo': {
+        label: '🎆 Año Nuevo',
+        badgeText: '🎆 Especial Año Nuevo • Arranca ganando',
+        heroTitle: 'Recibe el Año Nuevo con un premio inolvidable',
+        promoBannerText: '🎆 Sorteo Especial de Año Nuevo — ¡Últimos cupos disponibles!',
+        emojis: ['✨', '🎆', '🥂', '⭐']
+      },
+      'amor-amistad': {
+        label: '❤️ Amor y Amistad',
+        badgeText: '❤️ Especial Amor y Amistad • Comparte la suerte',
+        heroTitle: 'Regala suerte en Amor y Amistad',
+        promoBannerText: '❤️ Promoción de Amor y Amistad — ¡Elige tu número favorito!',
+        emojis: ['❤️', '💖', '🌹', '✨']
+      },
+      halloween: {
+        label: '🎃 Halloween',
+        badgeText: '🎃 Especial Halloween • Premios de miedo',
+        heroTitle: '¡Atrapa un premio escalofriante en Halloween!',
+        promoBannerText: '🎃 Noche de Halloween — ¡Boletas con suerte encantada!',
+        emojis: ['🎃', '👻', '🦇', '✨']
+      },
+      'madre-padre': {
+        label: '💐 Día de la Madre/Padre',
+        badgeText: '💐 Especial Día de la Madre / Padre',
+        heroTitle: 'Sorprende a quien más amas con un gran premio',
+        promoBannerText: '💐 Celebra a mamá y papá participando hoy en Quindío Premia',
+        emojis: ['💐', '🌸', '✨', '💛']
+      },
+      'black-friday': {
+        label: '🖤 Black Friday',
+        badgeText: '🖤 Black Friday • Oferta por tiempo limitado',
+        heroTitle: '¡Aprovecha las boletas de Black Friday antes que vuelen!',
+        promoBannerText: '🖤 BLACK FRIDAY ACTIVO — ¡Corre por tus números de la suerte!',
+        emojis: ['🔥', '⚡', '🏷️', '✨']
+      },
+      quindio: {
+        label: '☕ Quindío / Café',
+        badgeText: '☕ Orgullo Quindiano • Fiestas del Café',
+        heroTitle: 'Vive la suerte en el corazón del Eje Cafetero',
+        promoBannerText: '☕ Especial Fiestas del Café — Apoyamos la transparencia en el Quindío',
+        emojis: ['☕', '🌿', '🌄', '✨']
+      },
+      none: {
+        label: '👑 Normal',
+        badgeText: '⚡ Compra rápida sin registro • Bloqueo persistente por sorteo',
+        heroTitle: 'Participa en segundos con tu número de la suerte',
+        promoBannerText: '',
+        emojis: []
+      }
+    };
+
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(SETTINGS_KEY);
+        if (raw) return { ...getDefaultSettings(), ...JSON.parse(raw) };
+      } catch (_) {}
+      return getDefaultSettings();
+    }
+
+    function getDefaultState() {
+      const plus7 = new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0];
+      const plus14 = new Date(Date.now() + 14 * 86400000).toISOString().split('T')[0];
+      return {
+        selectedRaffleId: 'rf-1',
+        currentBlock: 0,
+        receiptCounter: 202,
+        adminUnlocked: false,
+        adminRole: null,
+        raffles: [
+          {
+            id: 'rf-1',
+            name: 'Rifa Relámpago Quindío',
+            description: 'Premio mayor de $500.000 COP en efectivo entregado en Armenia o transferencia inmediata.',
+            lottery: 'Lotería del Quindío',
+            drawDate: plus7,
+            digits: 2,
+            totalNumbers: 100,
+            price: 10000,
+            status: 'active',
+            mediaUrl: '',
+            mediaType: 'none',
+            tickets: {
+              '25': { status: 'sold', alias: 'QP25', email: 'demo@ejemplo.co', code: 'RF-000200' },
+              '42': { status: 'pending', alias: 'Mateo', email: 'mateo@ejemplo.co', code: 'RF-000201' }
+            }
+          },
+          {
+            id: 'rf-2',
+            name: 'Gran Sorteo Cafetero (3 Cifras)',
+            description: 'Moto o bono de $4.000.000 COP. Juega con las tres últimas cifras de la Lotería del Quindío.',
+            lottery: 'Lotería del Quindío',
+            drawDate: plus14,
+            digits: 3,
+            totalNumbers: 1000,
+            price: 5000,
+            status: 'active',
+            mediaUrl: '',
+            mediaType: 'none',
+            tickets: {
+              '007': { status: 'sold', alias: 'Laura', email: 'laura@ejemplo.co', code: 'RF-000199' }
+            }
+          }
+        ],
+        payments: [
+          {
+            id: 'pay-demo-1',
+            raffleId: 'rf-1',
+            raffleName: 'Rifa Relámpago Quindío',
+            numbers: ['42'],
+            amount: 10000,
+            method: 'Nequi',
+            reference: 'NQ-845120',
+            email: 'mateo@ejemplo.co',
+            alias: 'Mateo',
+            code: 'RF-000201',
+            createdAt: new Date().toLocaleString('es-CO'),
+            status: 'pending'
+          }
+        ],
+        winners: [
+          { id: 'win-1', raffleName: 'Bono Cafetero Armenia', prize: '$500.000 COP', winningNumber: '48', winnerAlias: 'QP48', lottery: 'Lotería del Quindío', date: '2026-12-10' }
+        ],
+        helpMessages: [
+          { role: 'assistant', text: '¡Hola! Soy la **IA de Ayuda** de Quindío Premia. Pregúntame cómo comprar, pagar por Nu Bre-B (`@JMB363`) o Nequi (`3135474264`), o cómo enviar la captura por WhatsApp.' }
+        ],
+        adjustMessages: [
+          { role: 'assistant', text: 'Listo. Prueba comandos como: `modo navidad`, `modo halloween`, `modo normal`, `cinta: Gran rifa 2x1 hoy`, `whatsapp a 573135474264`, `precio a 15000` o `tema esmeralda`.' }
+        ]
+      };
+    }
+
+    let settings = loadSettings();
+    let state = loadState();
+    let cartNumbers = [];
+    let selectedPaymentMethod = 'nu';
+    let uploadedMediaData = { url: '', type: 'none' };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return { ...getDefaultState(), ...JSON.parse(raw) };
+      } catch (_) {}
+      return getDefaultState();
+    }
+
+    function saveAll() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      } catch (err) {
+        console.warn('Error guardando en localStorage:', err);
+      }
+    }
+
+    function formatCOP(n) { return '$' + Number(n || 0).toLocaleString('es-CO') + ' COP'; }
+    function padNum(n, digits) { return String(n).padStart(digits, '0'); }
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function formatMd(t) {
+      return escapeHtml(t)
+        .replace(/\*\*(.*?)\*\*/g,'<strong class="text-white font-bold">$1</strong>')
+        .replace(/`(.*?)`/g,'<code class="px-1 py-0.5 rounded bg-black/50 text-gold-400 text-xs">$1</code>');
+    }
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = type === 'success' ? 'border-emerald-400/50 bg-emerald-950/95 text-emerald-200'
+        : type === 'error' ? 'border-rose-400/50 bg-rose-950/95 text-rose-200'
+        : type === 'warning' ? 'border-amber-400/50 bg-amber-950/95 text-amber-200'
+        : 'border-gold-400/50 bg-[#181427]/95 text-gold-100';
+      el.className = `pointer-events-auto rounded-2xl border px-4 py-3 text-xs font-bold shadow-2xl animate-fade max-w-sm ml-auto ${cls}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function normalizeWhatsappNumber(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      if (!digits) return '573135474264';
+      if (digits.length === 10 && digits.startsWith('3')) return '57' + digits;
+      return digits;
+    }
+
+    function buildWhatsappReceiptUrl(order) {
+      const waNumber = normalizeWhatsappNumber(settings.whatsappNumber);
+      const numbersText = order.numbers.map(n => `#${n}`).join(', ');
+      const message = [
+        `Hola *${settings.brandName}* 👋`,
+        `Acabo de apartar mis boletas y envío la *captura del pago* para su aprobación:`,
+        ``,
+        `🧾 *Código:* ${order.code}`,
+        `🎟️ *Rifa:* ${order.raffleName}`,
+        `🔢 *Números:* ${numbersText}`,
+        `👤 *Alias:* ${order.alias}`,
+        `💳 *Método:* ${order.method}`,
+        `🔖 *Referencia:* ${order.reference}`,
+        `💰 *Total:* ${formatCOP(order.total)}`,
+        `📧 *Correo:* ${order.email}`
+      ].join('\n');
+      return `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    function applySettingsToDOM() {
+      document.querySelectorAll('[data-brand-name]').forEach(el => el.textContent = settings.brandName);
+      document.querySelectorAll('[data-hero-subtitle]').forEach(el => el.textContent = settings.heroSubtitle);
+      document.querySelectorAll('[data-nu-key]').forEach(el => el.textContent = settings.nuKey);
+      document.querySelectorAll('[data-nequi-number]').forEach(el => el.textContent = settings.nequiNumber);
+      document.querySelectorAll('[data-whatsapp-number]').forEach(el => el.textContent = settings.whatsappNumber || '573135474264');
+      document.body.dataset.theme = settings.accentTheme || 'royal-gold';
+      document.body.dataset.holiday = settings.holidayMode || 'none';
+
+      const badgeEl = document.getElementById('hero-badge-text');
+      const titleEl = document.getElementById('hero-main-title');
+      if (badgeEl) badgeEl.textContent = settings.badgeText || getDefaultSettings().badgeText;
+      if (titleEl) titleEl.textContent = settings.heroTitle || getDefaultSettings().heroTitle;
+
+      const banner = document.getElementById('promo-banner');
+      const bannerText = document.getElementById('promo-banner-text');
+      if (banner && bannerText) {
+        if (settings.promoBannerEnabled && settings.promoBannerText) {
+          bannerText.textContent = settings.promoBannerText;
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      renderHolidayEffects();
+
+      const urlInput = document.getElementById('sb-url-input');
+      const keyInput = document.getElementById('sb-key-input');
+      const fnInput = document.getElementById('sb-receipt-fn-input');
+      const waInput = document.getElementById('admin-whatsapp-input');
+      if (urlInput) urlInput.value = settings.supabaseUrl || '';
+      if (keyInput) keyInput.value = settings.supabaseAnonKey || '';
+      if (fnInput) fnInput.value = settings.receiptFunctionUrl || '';
+      if (waInput) waInput.value = settings.whatsappNumber || '573135474264';
+    }
+
+    function renderHolidayEffects() {
+      const layer = document.getElementById('holiday-fx-layer');
+      if (!layer) return;
+      layer.innerHTML = '';
+      const mode = settings.holidayMode || 'none';
+      const preset = HOLIDAY_PRESETS[mode];
+      if (!settings.effectsEnabled || mode === 'none' || !preset || !preset.emojis.length) return;
+
+      const total = 16;
+      for (let i = 0; i < total; i++) {
+        const span = document.createElement('span');
+        span.className = 'holiday-particle';
+        span.textContent = preset.emojis[i % preset.emojis.length];
+        span.style.left = `${(i * 6.5 + Math.random() * 4) % 98}vw`;
+        span.style.fontSize = `${14 + (i % 4) * 4}px`;
+        span.style.animationDuration = `${9 + (i % 6) * 2.5}s`;
+        span.style.animationDelay = `${(i * 0.7) % 8}s`;
+        layer.appendChild(span);
+      }
+    }
+
+    function toggleHolidayEffects() {
+      const snap = JSON.stringify({ settings: { ...settings }, raffles: state.raffles.map(r => ({ id: r.id, price: r.price, status: r.status })) });
+      settings.history = settings.history || [];
+      settings.history.unshift(snap);
+      settings.effectsEnabled = !settings.effectsEnabled;
+      saveAll();
+      applySettingsToDOM();
+      showToast(`Efectos festivos: ${settings.effectsEnabled ? 'ACTIVADOS' : 'OCULTOS'}.`, 'info');
+    }
+
+    function saveWhatsappConfig() {
+      const raw = document.getElementById('admin-whatsapp-input').value;
+      settings.whatsappNumber = normalizeWhatsappNumber(raw);
+      saveAll();
+      applySettingsToDOM();
+      showToast(`WhatsApp actualizado a ${settings.whatsappNumber}.`, 'success');
+    }
+
+    function saveSupabaseConfig() {
+      settings.supabaseUrl = (document.getElementById('sb-url-input').value || '').trim();
+      settings.supabaseAnonKey = (document.getElementById('sb-key-input').value || '').trim();
+      settings.receiptFunctionUrl = (document.getElementById('sb-receipt-fn-input').value || '').trim();
+      saveAll();
+      showToast('Configuración de Supabase guardada.', 'success');
+      syncTicketsFromSupabase(true);
+    }
+
+    async function syncTicketsFromSupabase(notify = false) {
+      const r = state.raffles.find(x => x.id === state.selectedRaffleId);
+      if (!r || !settings.supabaseUrl || !settings.supabaseAnonKey) {
+        if (notify) showToast('Modo vista previa local (sin Supabase configurado).', 'info');
+        renderRifasView();
+        return;
+      }
+      try {
+        const endpoint = `${settings.supabaseUrl.replace(/\/$/, '')}/rest/v1/public_taken_tickets?raffle_id=eq.${encodeURIComponent(r.id)}&select=ticket_number,status,alias,receipt_code`;
+        const res = await fetch(endpoint, {
+          headers: { apikey: settings.supabaseAnonKey, Authorization: `Bearer ${settings.supabaseAnonKey}` }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        const merged = {};
+        for (const row of rows) {
+          merged[row.ticket_number] = { status: row.status, alias: row.alias || `QP${row.ticket_number}`, code: row.receipt_code };
+        }
+        r.tickets = merged;
+        cartNumbers = cartNumbers.filter(n => !merged[n]);
+        saveAll();
+        renderRifasView();
+        updateCartBar();
+        if (notify) showToast('Números sincronizados desde Supabase.', 'success');
+      } catch (_) {}
+    }
+
+    async function dispatchReceiptEmail(payload) {
+      const endpoint = settings.receiptFunctionUrl ||
+        (settings.supabaseUrl ? `${settings.supabaseUrl.replace(/\/$/, '')}/functions/v1/send-receipt` : '');
+      if (!endpoint || !settings.supabaseAnonKey) return false;
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: settings.supabaseAnonKey,
+            Authorization: `Bearer ${settings.supabaseAnonKey}`
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) return false;
+        showToast('📧 Comprobante enviado al correo.', 'success');
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById('view-' + tab)?.classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = btn.className.replace(/bg-royal-500|text-white|shadow|text-zinc-400|hover:text-white/g, '').trim() +
+          (active ? ' bg-royal-500 text-white shadow' : ' text-zinc-400 hover:text-white');
+      });
+      if (tab !== 'rifas') document.getElementById('floating-cart-bar').classList.add('hidden');
+      else updateCartBar();
+
+      if (tab === 'rifas') renderRifasView();
+      if (tab === 'ganadores') renderWinnersView();
+      if (tab === 'ayuda') renderHelpMessages();
+      if (tab === 'ia-ajustes') renderAdjustTab();
+      if (tab === 'admin') renderAdminView();
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function openNewRaffleShortcut() {
+      if (state.adminUnlocked && state.adminRole === 'super') openNewRaffleModal();
+      else { switchTab('admin'); showToast('Ingresa la contraseña del Administrador Principal para crear rifas.', 'info'); }
+    }
+
+    function unlockSharedAdmin(e, inputId) {
+      e.preventDefault();
+      const val = document.getElementById(inputId).value;
+      const isAdjustLogin = inputId === 'ai-adjust-pass';
+
+      if (val === ADMIN_PASSWORD_HASH_CHECK) {
+        state.adminUnlocked = true;
+        state.adminRole = 'super';
+        saveAll();
+        document.getElementById(inputId).value = '';
+        showToast('Sesión de Administrador Principal desbloqueada.', 'success');
+        renderAdjustTab();
+        renderAdminView();
+      } else if (!isAdjustLogin && val === PAYMENTS_ADMIN_PASS) {
+        state.adminUnlocked = true;
+        state.adminRole = 'payments';
+        saveAll();
+        document.getElementById(inputId).value = '';
+        showToast('Sesión iniciada: Aprobación de pagos.', 'success');
+        renderAdjustTab();
+        renderAdminView();
+      } else if (isAdjustLogin && val === PAYMENTS_ADMIN_PASS) {
+        showToast('La clave de Aprobación de pagos no tiene acceso a la IA de Ajustes. Usa la contraseña del Administrador Principal.', 'error');
+      } else {
+        showToast('Contraseña incorrecta.', 'error');
+      }
+    }
+
+    function logoutSharedAdmin() {
+      state.adminUnlocked = false;
+      state.adminRole = null;
+      saveAll();
+      renderAdjustTab();
+      renderAdminView();
+      showToast('Panel e IA de Ajustes bloqueados.', 'info');
+    }
+
+    function getRaffleStats(r) {
+      let sold = 0, pending = 0;
+      Object.values(r.tickets || {}).forEach(t => {
+        if (t.status === 'sold') sold++;
+        else if (t.status === 'pending') pending++;
+      });
+      return { sold, pending, available: Math.max(0, r.totalNumbers - sold - pending), percent: Math.round(((sold + pending) / r.totalNumbers) * 100) };
+    }
+
+    function renderMediaHtml(url, type) {
+      if (!url && type === 'none') return '<span class="text-xs text-zinc-500 p-4 text-center">Sin foto/video cargado</span>';
+      const src = url || '';
+      const ytMatch = src.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
+      if (ytMatch) {
+        return `<iframe class="w-full h-44" src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen></iframe>`;
+      }
+      if (type === 'video' || /\.(mp4|webm|ogg)(\?|$)/i.test(src)) {
+        return `<video src="${escapeHtml(src)}" controls class="w-full h-44 object-cover"></video>`;
+      }
+      return `<img src="${escapeHtml(src)}" alt="Premio" onerror="this.onerror=null;this.src='https://placehold.co/600x360/181427/facc15?text=Quind%C3%ADo+Premia';" class="w-full h-44 object-cover" />`;
+    }
+
+    function renderRifasView() {
+      const actives = state.raffles.filter(r => r.status === 'active');
+      document.getElementById('active-raffles-count').textContent = `${actives.length} activa(s)`;
+      const grid = document.getElementById('raffles-selector-grid');
+      const panel = document.getElementById('selected-raffle-panel');
+      if (!actives.length) {
+        grid.innerHTML = '<p class="text-xs text-zinc-400">No hay rifas activas en este momento.</p>';
+        panel.classList.add('hidden');
+        return;
+      }
+      if (!actives.find(r => r.id === state.selectedRaffleId)) {
+        state.selectedRaffleId = actives[0].id;
+        cartNumbers = [];
+        state.currentBlock = 0;
+      }
+
+      grid.innerHTML = actives.map(r => {
+        const st = getRaffleStats(r);
+        const sel = r.id === state.selectedRaffleId;
+        return `<button onclick="selectRaffle('${r.id}')" class="text-left rounded-2xl p-4 border backdrop-blur-md transition ${sel ? 'border-gold-400 bg-carddark/95 shadow-lg shadow-gold-500/10' : 'border-white/10 bg-abyss/80 hover:border-white/25'}">
+          <div class="flex justify-between text-xs mb-1"><span class="text-royal-400 font-bold">${r.digits} cifras (${padNum(0, r.digits)}–${padNum(r.totalNumbers - 1, r.digits)})</span><span class="text-gold-400 font-black">${formatCOP(r.price)}</span></div>
+          <h3 class="font-extrabold text-white">${escapeHtml(r.name)}</h3>
+          <p class="text-[11px] text-emerald-400 mt-2">${st.available} libres • ${st.percent}% ocupado</p>
+        </button>`;
+      }).join('');
+
+      panel.classList.remove('hidden');
+      const r = state.raffles.find(x => x.id === state.selectedRaffleId);
+      const st = getRaffleStats(r);
+      const maxNum = padNum(r.totalNumbers - 1, r.digits);
+      const minNum = padNum(0, r.digits);
+
+      document.getElementById('sr-title').textContent = r.name;
+      document.getElementById('sr-desc').textContent = r.description;
+      document.getElementById('sr-lottery').textContent = r.lottery;
+      document.getElementById('sr-range-badge').textContent = `${r.digits} cifras (${minNum}–${maxNum})`;
+      document.getElementById('sr-date').textContent = 'Sorteo: ' + r.drawDate;
+      document.getElementById('sr-price').textContent = formatCOP(r.price);
+      document.getElementById('sr-media-box').innerHTML = renderMediaHtml(r.mediaUrl, r.mediaType);
+      document.getElementById('sr-stat-available').textContent = st.available;
+      document.getElementById('sr-stat-pending').textContent = st.pending;
+      document.getElementById('sr-stat-sold').textContent = st.sold;
+      document.getElementById('sr-progress-text').textContent = `${st.percent}% ocupado`;
+      document.getElementById('sr-progress-bar').style.width = `${st.percent}%`;
+
+      renderBlockPagination(r);
+      renderTicketGrid();
+    }
+
+    function selectRaffle(id) {
+      state.selectedRaffleId = id;
+      state.currentBlock = 0;
+      cartNumbers = [];
+      saveAll();
+      renderRifasView();
+      updateCartBar();
+      syncTicketsFromSupabase(false);
+    }
+
+    function renderBlockPagination(r) {
+      const blocks = Math.ceil(r.totalNumbers / 100);
+      if (state.currentBlock >= blocks) state.currentBlock = 0;
+      const start = state.currentBlock * 100;
+      const end = Math.min(r.totalNumbers - 1, start + 99);
+      document.getElementById('block-range-label').textContent = `Bloque ${padNum(start, r.digits)}–${padNum(end, r.digits)}`;
+      const btns = document.getElementById('block-buttons');
+      if (blocks <= 1) { btns.innerHTML = ''; return; }
+      btns.innerHTML = Array.from({ length: blocks }, (_, i) => {
+        const s = padNum(i * 100, r.digits);
+        const e = padNum(Math.min(r.totalNumbers - 1, i * 100 + 99), r.digits);
+        const active = i === state.currentBlock;
+        return `<button onclick="setBlock(${i})" class="px-2 py-1 rounded-lg text-[10px] font-bold transition ${active ? 'bg-gold-400 text-obsidian' : 'bg-black/50 text-zinc-300 border border-white/10 hover:border-gold-400/50'}">${s}–${e}</button>`;
+      }).join('');
+    }
+
+    function setBlock(i) { state.currentBlock = i; saveAll(); renderRifasView(); }
+
+    function renderTicketGrid() {
+      const r = state.raffles.find(x => x.id === state.selectedRaffleId);
+      if (!r) return;
+      const q = (document.getElementById('ticket-search').value || '').trim();
+      const start = q ? 0 : state.currentBlock * 100;
+      const end = q ? r.totalNumbers : Math.min(r.totalNumbers, start + 100);
+      const out = [];
+      let shown = 0;
+      for (let i = start; i < end; i++) {
+        const num = padNum(i, r.digits);
+        if (q && !num.includes(q)) continue;
+        if (q && shown >= 200) break;
+        shown++;
+        const info = r.tickets[num];
+        const chosen = cartNumbers.includes(num);
+        let cls = 'ticket-btn rounded-xl py-2.5 px-1 text-center font-extrabold text-xs border select-none ';
+        let sub = '<div class="text-[9px] text-zinc-500">Libre</div>';
+        if (info?.status === 'sold') {
+          cls += 'bg-royal-500/25 border-royal-400/50 text-royal-200';
+          sub = `<div class="text-[9px] truncate">${escapeHtml(info.alias || 'QP'+num)}</div>`;
+        } else if (info?.status === 'pending') {
+          cls += 'bg-amber-500/20 border-amber-400/50 text-amber-300';
+          sub = '<div class="text-[9px]">Verif.</div>';
+        } else if (chosen) {
+          cls += 'bg-gold-400 border-yellow-200 text-obsidian shadow';
+          sub = '<div class="text-[9px] font-bold">Elegido</div>';
+        } else {
+          cls += 'bg-carddark border-white/10 text-white hover:border-gold-400/60';
+        }
+        out.push(`<button type="button" onclick="handleTicketClick('${num}')" class="${cls}">${num}${sub}</button>`);
+      }
+      document.getElementById('ticket-grid').innerHTML = out.join('') || '<p class="col-span-full text-center text-xs text-zinc-400 py-6">Sin resultados.</p>';
+    }
+
+    function handleTicketClick(num) {
+      const r = state.raffles.find(x => x.id === state.selectedRaffleId);
+      if (!r) return;
+      if (r.tickets[num]) {
+        const bar = document.getElementById('privacy-info-bar');
+        document.getElementById('privacy-info-text').innerHTML = `Número <strong class="text-gold-400">#${num}</strong> (${r.tickets[num].status === 'sold' ? 'VENDIDO' : 'EN VERIFICACIÓN'}) — Alias: <strong>${escapeHtml(r.tickets[num].alias || 'QP'+num)}</strong>.`;
+        bar.classList.remove('hidden');
+        return;
+      }
+      const idx = cartNumbers.indexOf(num);
+      if (idx >= 0) cartNumbers.splice(idx, 1);
+      else { cartNumbers.push(num); cartNumbers.sort(); }
+      renderTicketGrid();
+      updateCartBar();
+    }
+
+    function pickRandomTicket() {
+      const r = state.raffles.find(x => x.id === state.selectedRaffleId);
+      if (!r) return;
+      for (let attempt = 0; attempt < 250; attempt++) {
+        const num = padNum(Math.floor(Math.random() * r.totalNumbers), r.digits);
+        if (!r.tickets[num] && !cartNumbers.includes(num)) {
+          cartNumbers.push(num);
+          cartNumbers.sort();
+          showToast(`Número #${num} agregado.`, 'success');
+          renderTicketGrid();
+          updateCartBar();
+          return;
+        }
+      }
+      showToast('No se encontraron números libres disponibles.', 'warning');
+    }
+
+    function clearCartSelection() { cartNumbers = []; renderTicketGrid(); updateCartBar(); }
+    function updateCartBar() {
+      const r = state.raffles.find(x => x.id === state.selectedRaffleId);
+      const bar = document.getElementById('floating-cart-bar');
+      if (!r || !cartNumbers.length) { bar.classList.add('hidden'); return; }
+      document.getElementById('cart-count').textContent = cartNumbers.length;
+      document.getElementById('cart-numbers-preview').textContent = cartNumbers.map(n => '#' + n).join(', ');
+      document.getElementById('cart-total-preview').textContent = formatCOP(cartNumbers.length * r.price);
+      bar.classList.remove('hidden');
+    }
+
+    function openCheckoutModal() {
+      const r = state.raffles.find(x => x.id === state.selectedRaffleId);
+      if (!r || !cartNumbers.length) return;
+      document.getElementById('co-raffle-name').textContent = r.name;
+      document.getElementById('co-numbers').textContent = cartNumbers.map(n => '#' + n).join(', ');
+      document.getElementById('co-total').textContent = formatCOP(cartNumbers.length * r.price);
+      selectPaymentMethod('nu');
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    function selectPaymentMethod(pm) {
+      selectedPaymentMethod = pm;
+      document.querySelectorAll('.pm-btn').forEach(b => {
+        b.className = 'pm-btn p-3 rounded-xl border text-center text-xs font-extrabold transition ' +
+          (b.dataset.pm === pm ? 'border-gold-400 bg-gold-500/20 text-white' : 'border-white/10 bg-black/40 text-zinc-400');
+      });
+      document.getElementById('pm-details-nu').classList.toggle('hidden', pm !== 'nu');
+      document.getElementById('pm-details-nequi').classList.toggle('hidden', pm !== 'nequi');
+    }
+
+    async function submitPurchase(e) {
+      e.preventDefault();
+      const r = state.raffles.find(x => x.id === state.selectedRaffleId);
+      if (!r || !cartNumbers.length) return;
+      const email = document.getElementById('co-email').value.trim();
+      const alias = document.getElementById('co-alias').value.trim() || ('QP' + cartNumbers[0]);
+      const code = 'RF-' + String(state.receiptCounter++).padStart(6, '0');
+      const total = cartNumbers.length * r.price;
+      const methodLabel = selectedPaymentMethod === 'nu' ? 'Nu Bre-B' : 'Nequi';
+      const ref = selectedPaymentMethod === 'nu'
+        ? (document.getElementById('co-ref-nu').value.trim() || 'NU-' + Math.floor(100000 + Math.random()*900000))
+        : (document.getElementById('co-ref-nequi').value.trim() || 'NQ-' + Math.floor(100000 + Math.random()*900000));
+
+      if (settings.supabaseUrl && settings.supabaseAnonKey) {
+        try {
+          const rpcRes = await fetch(`${settings.supabaseUrl.replace(/\/$/, '')}/rest/v1/rpc/create_ticket_order`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: settings.supabaseAnonKey,
+              Authorization: `Bearer ${settings.supabaseAnonKey}`
+            },
+            body: JSON.stringify({
+              p_raffle_id: r.id, p_numbers: cartNumbers, p_alias: alias, p_buyer_email: email,
+              p_receipt_code: code, p_payment_method: selectedPaymentMethod, p_payment_reference: ref,
+              p_amount_cop: r.price, p_status: 'pending'
+            })
+          });
+          if (!rpcRes.ok) {
+            await syncTicketsFromSupabase(false);
+            showToast('Uno o más números ya fueron bloqueados por otro comprador.', 'error');
+            return;
+          }
+        } catch (_) {}
+      }
+
+      const bought = [...cartNumbers];
+      bought.forEach(n => { r.tickets[n] = { status: 'pending', alias, email, code }; });
+      state.payments.unshift({
+        id: 'pay-' + Date.now(), raffleId: r.id, raffleName: r.name, numbers: bought,
+        amount: total, method: methodLabel, reference: ref, email, alias, code,
+        createdAt: new Date().toLocaleString('es-CO'), status: 'pending'
+      });
+
+      cartNumbers = [];
+      saveAll();
+      closeModal('checkout-modal');
+      renderRifasView();
+      updateCartBar();
+
+      document.getElementById('rc-status-badge').textContent = 'EN VERIFICACIÓN';
+      document.getElementById('rc-code').textContent = code;
+      document.getElementById('rc-raffle').textContent = r.name;
+      document.getElementById('rc-numbers').textContent = bought.map(n => '#' + n).join(', ');
+      document.getElementById('rc-alias').textContent = alias;
+      document.getElementById('rc-method-ref').textContent = `${methodLabel} • ${ref}`;
+      document.getElementById('rc-email').textContent = email;
+      document.getElementById('rc-total').textContent = formatCOP(total);
+      document.getElementById('rc-note').textContent = 'Tus números quedaron bloqueados en verificación. Envía la captura por WhatsApp para aprobarlos rápido.';
+
+      const waUrl = buildWhatsappReceiptUrl({
+        code, raffleName: r.name, numbers: bought, alias, method: methodLabel, reference: ref, total, email
+      });
+      const waBtn = document.getElementById('rc-whatsapp-btn');
+      if (waBtn) waBtn.href = waUrl;
+
+      document.getElementById('receipt-modal').classList.remove('hidden');
+
+      const autoWa = document.getElementById('co-auto-whatsapp')?.checked;
+      if (autoWa) {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function renderWinnersView() {
+      document.getElementById('winners-count').textContent = state.winners.length;
+      document.getElementById('winners-grid').innerHTML = state.winners.map(w => `
+        <div class="rounded-3xl border border-gold-400/25 bg-abyss/90 backdrop-blur-md p-5 space-y-2">
+          <span class="text-[11px] font-bold text-gold-400">🏆 GANADOR • ${escapeHtml(w.date)}</span>
+          <h3 class="text-lg font-black text-white">${escapeHtml(w.raffleName)}</h3>
+          <p class="text-xs text-zinc-300">${escapeHtml(w.prize)}</p>
+          <div class="flex justify-between items-center pt-2 border-t border-white/10">
+            <span class="text-sm font-bold text-white">${escapeHtml(w.winnerAlias)}</span>
+            <span class="text-xl font-black text-gold-400">#${escapeHtml(w.winningNumber)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderHelpMessages() {
+      const box = document.getElementById('help-messages');
+      box.innerHTML = state.helpMessages.map(m => `<div class="flex ${m.role==='user'?'justify-end':'justify-start'}"><div class="max-w-[82%] rounded-2xl px-4 py-3 text-sm ${m.role==='user'?'bg-royal-500 text-white':'bg-carddark border border-white/10 text-zinc-100'}">${formatMd(m.text)}</div></div>`).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+    function clearHelpChat() { state.helpMessages = [{ role: 'assistant', text: 'Chat de ayuda reiniciado.' }]; saveAll(); renderHelpMessages(); }
+    function handleHelpSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('help-input');
+      const q = input.value.trim(); if (!q) return; input.value = '';
+      state.helpMessages.push({ role: 'user', text: q });
+      const ans = `Para comprar: elige tus números, ingresa tu correo y paga por **Nu Bre-B** (${settings.nuKey}) o **Nequi** (${settings.nequiNumber}). Al confirmar se abre **WhatsApp** (${settings.whatsappNumber}) para que envíes la captura y aprobemos tu boleta.`;
+      state.helpMessages.push({ role: 'assistant', text: ans });
+      saveAll(); renderHelpMessages();
+    }
+
+    function renderAdjustTab() {
+      const hasFullAccess = state.adminUnlocked && state.adminRole === 'super';
+      document.getElementById('ai-adjust-lock').classList.toggle('hidden', hasFullAccess);
+      document.getElementById('ai-adjust-panel').classList.toggle('hidden', !hasFullAccess);
+      if (!hasFullAccess) return;
+      const sel = document.getElementById('ai-word-raffle-select');
+      sel.innerHTML = state.raffles.map(r => `<option value="${r.id}">${escapeHtml(r.name)}</option>`).join('');
+      const box = document.getElementById('adjust-messages');
+      box.innerHTML = state.adjustMessages.map(m => `<div class="flex ${m.role==='user'?'justify-end':'justify-start'}"><div class="max-w-[82%] rounded-2xl px-4 py-3 text-sm ${m.role==='user'?'bg-gold-500 text-obsidian font-semibold':'bg-carddark border border-white/10 text-zinc-100'}">${formatMd(m.text)}</div></div>`).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function runAiAdjustQuick(cmd) { document.getElementById('adjust-input').value = cmd; handleAdjustSubmit(new Event('submit')); }
+    function handleAdjustSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('adjust-input');
+      const q = input.value.trim(); if (!q) return; input.value = '';
+      state.adjustMessages.push({ role: 'user', text: q });
+
+      const snap = JSON.stringify({ settings: { ...settings }, raffles: state.raffles.map(r => ({ id: r.id, price: r.price, status: r.status })) });
+      const changes = [];
+      const lower = q.toLowerCase();
+
+      // Detección de fechas especiales
+      let matchedHoliday = null;
+      if (/navidad|diciembre|pap[aá]\s*noel/i.test(q)) matchedHoliday = 'navidad';
+      else if (/a[nñ]o\s*nuevo|fin\s*de\s*a[nñ]o/i.test(q)) matchedHoliday = 'ano-nuevo';
+      else if (/amor\s*y\s*amistad|san\s*valent[ií]n|enamorados/i.test(q)) matchedHoliday = 'amor-amistad';
+      else if (/halloween|bruja|octubre/i.test(q)) matchedHoliday = 'halloween';
+      else if (/madre|padre|mam[aá]|pap[aá]/i.test(q)) matchedHoliday = 'madre-padre';
+      else if (/black\s*friday|viernes\s*negro/i.test(q)) matchedHoliday = 'black-friday';
+      else if (/quind[ií]o|caf[eé]|fiestas\s*del\s*caf/i.test(q)) matchedHoliday = 'quindio';
+      else if (/modo\s*normal|quita\s*la\s*fecha\s*especial|quitar\s*fecha/i.test(q)) matchedHoliday = 'none';
+
+      if (matchedHoliday !== null) {
+        const preset = HOLIDAY_PRESETS[matchedHoliday];
+        settings.holidayMode = matchedHoliday;
+        settings.badgeText = preset.badgeText;
+        settings.heroTitle = preset.heroTitle;
+        if (matchedHoliday === 'none') {
+          settings.promoBannerEnabled = false;
+          settings.promoBannerText = '';
+          changes.push('Modo normal restaurado (sin fecha especial)');
+        } else {
+          settings.promoBannerEnabled = true;
+          settings.promoBannerText = preset.promoBannerText;
+          changes.push(`Fecha especial -> ${preset.label}`);
+        }
+      }
+
+      // Cinta promocional / anuncio
+      const bannerMatch = q.match(/^(?:cinta|anuncio|banner)\s*:\s*(.+)$/i);
+      if (bannerMatch) {
+        settings.promoBannerText = bannerMatch[1].trim();
+        settings.promoBannerEnabled = true;
+        changes.push(`Cinta promocional activada: "${settings.promoBannerText}"`);
+      } else if (/quita\s*(el\s*)?anuncio|oculta\s*(la\s*)?cinta|quita\s*(la\s*)?cinta/i.test(lower)) {
+        settings.promoBannerEnabled = false;
+        changes.push('Cinta promocional ocultada');
+      }
+
+      // Título / subtítulo personalizados
+      const titleMatch = q.match(/^t[ií]tulo\s*:\s*(.+)$/i);
+      if (titleMatch) {
+        settings.heroTitle = titleMatch[1].trim();
+        changes.push(`Título actualizado -> "${settings.heroTitle}"`);
+      }
+      const subMatch = q.match(/^subt[ií]tulo\s*:\s*(.+)$/i);
+      if (subMatch) {
+        settings.heroSubtitle = subMatch[1].trim();
+        changes.push(`Subtítulo actualizado -> "${settings.heroSubtitle}"`);
+      }
+
+      // Efectos festivos on/off
+      if (/efectos\s*on|activa\s*los\s*efectos|pon\s*nieve/i.test(lower)) {
+        settings.effectsEnabled = true;
+        changes.push('Efectos festivos ACTIVADOS');
+      } else if (/efectos\s*off|quita\s*la\s*nieve|oculta\s*los\s*efectos/i.test(lower)) {
+        settings.effectsEnabled = false;
+        changes.push('Efectos festivos DESACTIVADOS');
+      }
+
+      // Comandos clásicos (Nu, Nequi, WhatsApp, tema, precio, estado de rifa)
+      const nuM = q.match(/(?:llave\s*nu|nu)\s*(?:a|:)?\s*(@?[\w.-]+)/i);
+      const nqM = q.match(/nequi\s*(?:a|:)?\s*(\d{7,12})/i);
+      const waM = q.match(/(?:whatsapp|wsp|wp)\s*(?:a|:)?\s*\+?(\d{7,15})/i);
+      const prM = q.match(/(?:precio|boleta)\s*(?:a|:)?\s*\$?\s*([\d.,]+)/i);
+      const active = state.raffles.find(r => r.status === 'active') || state.raffles[0];
+
+      if (nuM) { settings.nuKey = nuM[1].startsWith('@') ? nuM[1] : '@' + nuM[1]; changes.push('Nu -> ' + settings.nuKey); }
+      if (nqM) { settings.nequiNumber = nqM[1]; changes.push('Nequi -> ' + settings.nequiNumber); }
+      if (waM) { settings.whatsappNumber = normalizeWhatsappNumber(waM[1]); changes.push('WhatsApp -> ' + settings.whatsappNumber); }
+      if (/tema\s+esmeralda|tema\s+verde/i.test(q)) { settings.accentTheme = 'emerald'; changes.push('Tema esmeralda'); }
+      else if (/tema\s+azul/i.test(q)) { settings.accentTheme = 'azure'; changes.push('Tema azul'); }
+      else if (/tema\s+morado|tema\s+dorado/i.test(q)) { settings.accentTheme = 'royal-gold'; changes.push('Tema morado/dorado'); }
+      if (prM && active) { const v = parseInt(prM[1].replace(/[.,]/g,''),10); if (v>=1000) { active.price = v; changes.push('Precio -> ' + formatCOP(v)); } }
+      if (/\bpausa/i.test(q) && active) { active.status = 'paused'; changes.push('Rifa pausada'); }
+      if (/\bactiva\b/i.test(q) && active) { active.status = 'active'; changes.push('Rifa activada'); }
+      if (/\bfinaliza/i.test(q) && active) {
+        active.status = 'finished';
+        const soldKeys = Object.entries(active.tickets).filter(([,v])=>v.status==='sold').map(([k])=>k);
+        const winNum = soldKeys[0] || padNum(0, active.digits);
+        state.winners.unshift({ id: 'win-'+Date.now(), raffleName: active.name, prize: active.description, winningNumber: winNum, winnerAlias: active.tickets[winNum]?.alias || 'QP'+winNum, lottery: active.lottery, date: new Date().toISOString().split('T')[0] });
+        changes.push(`Rifa finalizada (Ganador #${winNum})`);
+      }
+
+      if (changes.length) {
+        settings.history = settings.history || [];
+        settings.history.unshift(snap);
+        saveAll();
+        applySettingsToDOM();
+        renderRifasView();
+        state.adjustMessages.push({ role: 'assistant', text: 'Ajustes aplicados:\n• ' + changes.join('\n• ') });
+      } else {
+        state.adjustMessages.push({ role: 'assistant', text: 'No reconocí ese ajuste. Prueba con `modo navidad`, `cinta: Gran rifa 2x1 hoy`, `titulo: Tu nuevo título`, `efectos off`, `whatsapp a 573135474264` o `precio a 15000`.' });
+      }
+      saveAll();
+      renderAdjustTab();
+    }
+
+    function undoLastAiAdjustment() {
+      const last = (settings.history || []).shift();
+      if (!last) { showToast('No hay ajustes previos para deshacer.', 'info'); return; }
+      const parsed = JSON.parse(last);
+      settings = { ...parsed.settings, history: settings.history };
+      (parsed.raffles || []).forEach(pr => { const r = state.raffles.find(x => x.id === pr.id); if (r) { r.price = pr.price; r.status = pr.status; } });
+      saveAll(); applySettingsToDOM(); renderRifasView(); renderAdjustTab();
+      showToast('Último ajuste revertido.', 'success');
+    }
+
+    function renderAdminView() {
+      document.getElementById('admin-lock-screen').classList.toggle('hidden', state.adminUnlocked);
+      document.getElementById('admin-dashboard').classList.toggle('hidden', !state.adminUnlocked);
+      if (!state.adminUnlocked) return;
+
+      const isPaymentsOnly = state.adminRole === 'payments';
+
+      // Ajustar encabezado, badge y visibilidad según el rol
+      document.getElementById('admin-dashboard-title').textContent = isPaymentsOnly ? 'Aprobación de pagos' : 'Panel de Administrador';
+      document.getElementById('admin-role-badge').classList.toggle('hidden', !isPaymentsOnly);
+      document.getElementById('admin-dashboard-subtitle').textContent = isPaymentsOnly
+        ? 'Revisa la cola manual de Nu Bre-B y Nequi para aprobar o rechazar boletas.'
+        : 'Aprueba pagos Nu/Nequi, configura WhatsApp, exporta Word por rifa y conecta Supabase.';
+
+      document.getElementById('admin-new-raffle-btn').classList.toggle('hidden', isPaymentsOnly);
+      document.getElementById('admin-stats-section').classList.toggle('hidden', isPaymentsOnly);
+      document.getElementById('admin-supabase-section').classList.toggle('hidden', isPaymentsOnly);
+      document.getElementById('admin-raffles-section').classList.toggle('hidden', isPaymentsOnly);
+
+      if (!isPaymentsOnly) {
+        let confirmed = 0, pending = 0, sold = 0;
+        state.raffles.forEach(r => Object.values(r.tickets || {}).forEach(t => {
+          if (t.status === 'sold') { sold++; confirmed += r.price; }
+          else if (t.status === 'pending') pending += r.price;
+        }));
+        document.getElementById('adm-rev-confirmed').textContent = formatCOP(confirmed);
+        document.getElementById('adm-rev-pending').textContent = formatCOP(pending);
+        document.getElementById('adm-tickets-sold').textContent = sold;
+      }
+
+      const q = state.payments.filter(p => p.status === 'pending');
+      document.getElementById('admin-payments-queue').innerHTML = q.length ? q.map(p => `
+        <div class="rounded-2xl bg-carddark border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-gold-400">${escapeHtml(p.code)} • ${escapeHtml(p.method)} • ${formatCOP(p.amount)}</p>
+            <p class="text-sm font-bold text-white">${escapeHtml(p.raffleName)} — ${p.numbers.map(n=>'#'+n).join(', ')}</p>
+            <p class="text-xs text-zinc-400">Alias: ${escapeHtml(p.alias)} • Ref: ${escapeHtml(p.reference)} • ${escapeHtml(p.email)}</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="approvePayment('${p.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-obsidian text-xs font-black">✓ Aprobar</button>
+            <button onclick="rejectPayment('${p.id}')" class="px-3.5 py-2 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-bold">Rechazar</button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-xs text-zinc-400">Sin pagos manuales pendientes.</p>';
+
+      if (!isPaymentsOnly) {
+        document.getElementById('admin-raffles-list').innerHTML = state.raffles.map(r => {
+          const st = getRaffleStats(r);
+          const gain = st.sold * r.price;
+          return `<div class="rounded-2xl bg-carddark border border-white/10 p-4 space-y-2">
+            <div class="flex justify-between"><h4 class="font-extrabold text-white">${escapeHtml(r.name)}</h4><span class="text-xs text-gold-400 font-bold">${r.status.toUpperCase()}</span></div>
+            <p class="text-xs text-zinc-400">${r.digits} cifras • Vendidas: ${st.sold} • Ganancia: <strong class="text-emerald-400">${formatCOP(gain)}</strong></p>
+            <div class="flex gap-2 pt-1">
+              <button onclick="downloadRaffleWordDoc('${r.id}')" class="px-3 py-1.5 rounded-xl bg-royal-500 text-white text-xs font-bold">📄 Word Ventas</button>
+              <button onclick="openEditRaffleModal('${r.id}')" class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-bold">✎ Editar</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+    }
+
+    async function rejectPayment(id) {
+      const p = state.payments.find(x => x.id === id); if (!p) return;
+      if (settings.supabaseUrl && settings.supabaseAnonKey) {
+        try {
+          await fetch(`${settings.supabaseUrl.replace(/\/$/, '')}/rest/v1/rpc/admin_reject_ticket_order`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: settings.supabaseAnonKey,
+              Authorization: `Bearer ${settings.supabaseAnonKey}`
+            },
+            body: JSON.stringify({ p_receipt_code: p.code, p_admin_pass: ADMIN_PASSWORD_HASH_CHECK })
+          });
+        } catch (_) {}
+      }
+      p.status = 'rejected';
+      const r = state.raffles.find(x => x.id === p.raffleId);
+      if (r) p.numbers.forEach(n => delete r.tickets[n]);
+      saveAll(); renderAdminView(); renderRifasView(); showToast('Pago rechazado y números liberados.', 'warning');
+    }
+
+    function handleMediaFileUpload(input) {
+      const f = input.files?.[0]; if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedMediaData = { url: reader.result, type: f.type.startsWith('video/') ? 'video' : 'image' };
+        document.getElementById('rf-media-url').value = '';
+        showToast('Archivo cargado para la rifa.', 'success');
+      };
+      reader.readAsDataURL(f);
+    }
+
+    function openNewRaffleModal() {
+      uploadedMediaData = { url: '', type: 'none' };
+      document.getElementById('rf-modal-title').textContent = 'Nueva Rifa';
+      document.getElementById('rf-edit-id').value = '';
+      document.getElementById('rf-name').value = '';
+      document.getElementById('rf-desc').value = '';
+      document.getElementById('rf-digits').value = '2';
+      document.getElementById('rf-price').value = '10000';
+      document.getElementById('rf-lottery').value = 'Lotería del Quindío';
+      document.getElementById('rf-date').value = new Date(Date.now() + 7*86400000).toISOString().split('T')[0];
+      document.getElementById('rf-media-url').value = '';
+      document.getElementById('raffle-form-modal').classList.remove('hidden');
+    }
+
+    function openEditRaffleModal(id) {
+      const r = state.raffles.find(x => x.id === id); if (!r) return;
+      uploadedMediaData = { url: r.mediaUrl || '', type: r.mediaType || 'none' };
+      document.getElementById('rf-modal-title').textContent = 'Editar Rifa';
+      document.getElementById('rf-edit-id').value = r.id;
+      document.getElementById('rf-name').value = r.name;
+      document.getElementById('rf-desc').value = r.description;
+      document.getElementById('rf-digits').value = String(r.digits || 2);
+      document.getElementById('rf-price').value = r.price;
+      document.getElementById('rf-lottery').value = r.lottery;
+      document.getElementById('rf-date').value = r.drawDate;
+      document.getElementById('rf-media-url').value = r.mediaUrl || '';
+      document.getElementById('raffle-form-modal').classList.remove('hidden');
+    }
+
+    function saveRaffleForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('rf-edit-id').value;
+      const digits = parseInt(document.getElementById('rf-digits').value, 10) || 2;
+      const totalNumbers = digits === 4 ? 10000 : digits === 3 ? 1000 : 100;
+      const urlInput = document.getElementById('rf-media-url').value.trim();
+      const mediaUrl = urlInput || uploadedMediaData.url || '';
+      const mediaType = mediaUrl ? (/\.(mp4|webm|ogg)|youtu/i.test(mediaUrl) || uploadedMediaData.type === 'video' ? 'video' : 'image') : 'none';
+
+      const payload = {
+        name: document.getElementById('rf-name').value.trim(),
+        description: document.getElementById('rf-desc').value.trim(),
+        digits, totalNumbers,
+        price: Math.max(1000, parseInt(document.getElementById('rf-price').value, 10) || 10000),
+        lottery: document.getElementById('rf-lottery').value.trim(),
+        drawDate: document.getElementById('rf-date').value,
+        mediaUrl, mediaType
+      };
+
+      if (editId) {
+        const r = state.raffles.find(x => x.id === editId);
+        if (r) Object.assign(r, payload);
+      } else {
+        const nr = { id: 'rf-' + Date.now(), status: 'active', tickets: {}, ...payload };
+        state.raffles.unshift(nr);
+        state.selectedRaffleId = nr.id;
+        state.currentBlock = 0;
+      }
+      saveAll(); closeModal('raffle-form-modal'); renderRifasView(); renderAdminView(); renderAdjustTab();
+      showToast('Rifa guardada.', 'success');
+    }
+
+    function downloadRaffleWordDoc(raffleId) {
+      const r = state.raffles.find(x => x.id === raffleId) || state.raffles[0];
+      if (!r) return;
+      const entries = Object.entries(r.tickets || {});
+      const soldEntries = entries.filter(([,v]) => v.status === 'sold');
+      const gain = soldEntries.length * r.price;
+      const rows = entries.map(([num, t]) => `<tr><td>#${escapeHtml(num)}</td><td>${escapeHtml(t.alias || '')}</td><td>${escapeHtml(t.status)}</td><td>${escapeHtml(t.code || '')}</td></tr>`).join('');
+      const docHtml = `<html><head><meta charset="utf-8"><title>Word_${escapeHtml(r.name)}</title></head><body>
+        <h1>${escapeHtml(settings.brandName)} — Reporte de Ventas: ${escapeHtml(r.name)}</h1>
+        <p>Lotería: ${escapeHtml(r.lottery)} | Fecha: ${escapeHtml(r.drawDate)} | Precio: ${formatCOP(r.price)}</p>
+        <p><strong>Boletas vendidas:</strong> ${soldEntries.length} | <strong>Ganancia confirmada:</strong> ${formatCOP(gain)}</p>
+        <table border="1" cellpadding="6" cellspacing="0"><tr><th>Número</th><th>Alias</th><th>Estado</th><th>Código</th></tr>${rows}</table>
+      </body></html>`;
+      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Word_${r.name.replace(/\s+/g, '_')}.doc`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+      applySettingsToDOM();
+      switchTab('rifas');
+      syncTicketsFromSupabase(false);
+    });
+  </script>
+</body>
+</html>

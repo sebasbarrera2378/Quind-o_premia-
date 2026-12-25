@@ -1810,6 +1810,13 @@
       switchTab('rifas');
       syncTicketsFromSupabase(false);
     });
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const supabaseClient = window.supabase.createClient(
+    'https://cpmsdtxnwhgbwdhurvhy.supabase.co',
+    'sb_publishable_0DgfXCd9c_G9MFQk1jrJLg_aTkcOyzs'
+  );
+</script>
+
 </body>
 </html>
